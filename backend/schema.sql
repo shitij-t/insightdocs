@@ -11,5 +11,5 @@ CREATE TABLE IF NOT EXISTS chunks (
     id SERIAL PRIMARY KEY,
     document_id INTEGER REFERENCES documents(id) ON DELETE CASCADE,
     text_content TEXT NOT NULL,
-    embedding vector(384) 
+    embedding vector(768) 
 );
