@@ -11,3 +11,8 @@ except:
 
 
 
+@app.get("/")
+def root():
+    return {"message":"Home"}
+
+
