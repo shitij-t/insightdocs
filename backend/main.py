@@ -1,18 +1,12 @@
 from fastapi import FastAPI
+from routes import documents,chat
 
-from database import get_connection, connection
+app = FastAPI(title="InsightDocs API")
 
-app = FastAPI()
-try :
-    db: connection = get_connection()
-    print("Connected to the database")
-except:
-    print("Unable to connect to the database")
+app.include_router(documents.router,prefix="/v1/documents",tags=["Documents"])
+app.include_router(chat.router,prefix="/v1/chat",tags=["Chat"])
 
-
-
-@app.get("/")
-def root():
-    return {"message":"Home"}
-
+@app.get("/health")
+def health():
+    return {"status":"ok"}
 
