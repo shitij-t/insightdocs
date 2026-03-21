@@ -2,7 +2,6 @@
 
 engine/build/
 engine/.cache/
-engine/nomic-embed-text-v1.5.gguf
 engine/mistral-7b-instruct-v0.3-q4_k_m.gguf
 
 backend/.venv
