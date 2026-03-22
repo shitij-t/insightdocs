@@ -5,11 +5,13 @@
 #include <stdexcept>
 #include <string>
 #include <vector>
+#include <mutex>
 
 class LlamaEngine {
 private:
   llama_model *model = nullptr;
   llama_context *ctx = nullptr;
+  std::mutex mtx;
 
 public:
   LlamaEngine(const std::string &model_path) {
@@ -36,6 +38,8 @@ public:
   }
 
   std::vector<float> generate_embedding(const std::string &text) {
+    std::lock_guard<std::mutex> lock(this->mtx);
+    
     std::vector<llama_token> tokens_buffer(512);
     const llama_vocab *vocab = llama_model_get_vocab(this->model);
     int n_tokens =
